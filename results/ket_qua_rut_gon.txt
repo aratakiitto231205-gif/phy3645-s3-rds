@@ -1,0 +1,46 @@
+# Cac dong chinh cua EXPLAIN ANALYZE (rut gon tu ket_qua.txt tren EC2, bo phan cost)
+=== KHONG INDEX ===
+-- Q1 WHERE
+Finalize Aggregate (actual time=6025.075..6146.385 rows=1 loops=1)
+  -> Gather
+     -> Partial Aggregate
+        -> Parallel Seq Scan on sales (rows=17695.33 loops=3)
+           Filter: ((order_date >= '2025-01-01') AND (order_date <= '2025-01-31') AND (region = 'HaiPhong'))
+           Rows Removed by Filter: 3315638
+Execution Time: 6146.557 ms
+-- Q2 GROUP BY
+Finalize GroupAggregate (rows=8)
+  -> Gather Merge -> Sort (quicksort 25kB) -> Partial HashAggregate
+     -> Parallel Seq Scan on sales (rows=3333333.33 loops=3)
+Execution Time: 5578.979 ms
+-- Q3 GROUP BY + HAVING
+Limit (rows=10) -> Sort top-N heapsort
+  -> Finalize GroupAggregate (rows=187651)
+     Filter: (sum(amount) > 50000)   Rows Removed by Filter: 12349
+     -> Gather Merge (rows=600000)
+        -> Sort Key: customer_id   Sort Method: external merge  Disk: ~18 MB moi worker
+           -> Partial HashAggregate (rows=200000 loops=3)
+              -> Parallel Seq Scan on sales (rows=3333333.33 loops=3)
+Execution Time: 14203.191 ms
+
+=== TAO INDEX ===
+CREATE INDEX idx_region_date: 27321.958 ms
+CREATE INDEX idx_customer (INCLUDE amount): 16062.255 ms
+ANALYZE: 3930.177 ms
+
+=== CO INDEX ===
+-- Q1 WHERE
+Aggregate (rows=1)
+  -> Bitmap Heap Scan on sales (actual time=20.597..4060.058 rows=53086)
+     -> Bitmap Index Scan on idx_region_date (actual time=12.607 rows=53086)
+Execution Time: 4089.075 ms
+-- Q2 GROUP BY
+Finalize GroupAggregate (rows=8) -> Gather Merge -> Sort -> Partial HashAggregate
+  -> Parallel Seq Scan on sales (rows=3333333.33 loops=3)
+Execution Time: 5881.867 ms
+-- Q3 GROUP BY + HAVING
+Limit (rows=10) -> Sort top-N heapsort
+  -> Finalize GroupAggregate (rows=187651)
+     -> Gather Merge -> Partial GroupAggregate
+        -> Parallel Index Only Scan using idx_customer on sales (rows=3333333.33 loops=3)
+Execution Time: 3589.193 ms

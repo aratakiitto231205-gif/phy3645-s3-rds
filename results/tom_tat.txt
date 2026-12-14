@@ -1,0 +1,9 @@
+=== KHONG INDEX ===
+ Execution Time: 6146.557 ms
+ Execution Time: 5578.979 ms
+ Execution Time: 14203.191 ms
+=== TAO INDEX ===
+=== CO INDEX ===
+ Execution Time: 4089.075 ms
+ Execution Time: 5881.867 ms
+ Execution Time: 3589.193 ms

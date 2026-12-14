@@ -1,0 +1,32 @@
+NOTICE:  table "sales" does not exist, skipping
+DROP TABLE
+CREATE TABLE
+Nap /mnt/s3data/sales_part1.csv ...
+COPY 1250000
+  xong sau 4.07266 giay
+Nap /mnt/s3data/sales_part2.csv ...
+COPY 1250000
+  xong sau 2.85864 giay
+Nap /mnt/s3data/sales_part3.csv ...
+COPY 1250000
+  xong sau 2.55843 giay
+Nap /mnt/s3data/sales_part4.csv ...
+COPY 1250000
+  xong sau 2.59706 giay
+Nap /mnt/s3data/sales_part5.csv ...
+COPY 1250000
+  xong sau 3.01878 giay
+Nap /mnt/s3data/sales_part6.csv ...
+COPY 1250000
+  xong sau 2.8696 giay
+Nap /mnt/s3data/sales_part7.csv ...
+COPY 1250000
+  xong sau 3.11123 giay
+Nap /mnt/s3data/sales_part8.csv ...
+COPY 1250000
+  xong sau 2.97384 giay
+ANALYZE
+ tong_so_dong
+--------------
+     10000000
+(1 row)
